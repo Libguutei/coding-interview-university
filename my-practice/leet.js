@@ -113,4 +113,79 @@ If the stack is not empty, pop the integer at the top of the stack.
 If, at any moment, the elements in the stack (from the bottom to the top) are equal to target, do not read new integers from the stream and do not do more operations on the stack.
 Return the stack operations needed to build target following the mentioned rules. If there are multiple valid answers, return any of them.
 
+       /**
+ * @param {string[]} tokens
+ * @return {number}
+ */
+var evalRPN = function(tokens) {
+    let stack = []
+    const operators = ['-' ,'+','*','/']
+    for ( let i = 0 ; i<tokens.length ; i++)
+    {
+        let token = tokens[i]
+
+if(operators.includes(token)){
+    
+     let b = stack.pop()
+     let a = stack.pop()
+     if(token === '+') stack.push(a+b);
+     if (token ==='-')stack.push(a-b);
+     if (token === '*')stack.push(a*b);
+     if(token === '/')stack.push(Math.trunc(a/b))
+}else{
+    stack.push(Number(token))
+}
+    }
+    return stack.pop();
+};   
+
+Topics
+premium lock icon
+Companies
+You are given an array of strings tokens that represents an arithmetic expression in a Reverse Polish Notation.
+
+Evaluate the expression. Return an integer that represents the value of the expression.
+
+Note that:
+
+The valid operators are '+', '-', '*', and '/'.
+Each operand may be an integer or another expression.
+The division between two integers always truncates toward zero.
+There will not be any division by zero.
+The input represents a valid arithmetic expression in a reverse polish notation.
+The answer and all the intermediate calculations can be represented in a 32-bit integer.
  
+
+Example 1:
+
+Input:
+const tokens = ["2", "1", "+", "3", "*"];
+
+Output: 9
+Explanation: ((2 + 1) * 3) = 9
+Example 2:
+
+Input:
+const tokens = ["4", "13", "5", "/", "+"];
+
+Output: 6
+Explanation: (4 + (13 / 5)) = 6
+Example 3:
+
+Input:
+const tokens = ["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"];
+
+Output: 22
+Explanation: ((10 * (6 / ((9 + 3) * -11))) + 17) + 5
+= ((10 * (6 / (12 * -11))) + 17) + 5
+= ((10 * (6 / -132)) + 17) + 5
+= ((10 * 0) + 17) + 5
+= (0 + 17) + 5
+= 17 + 5
+= 22
+ 
+
+Constraints:
+
+1 <= tokens.length <= 104
+tokens[i] is either an operator: "+", "-", "*", or "/", or an integer in the range [-200, 200].
